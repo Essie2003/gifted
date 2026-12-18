@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blush & Bow | Beautiful Affordable Gifts</title>
+  <meta name="description"
+    content="Affordable, beautifully curated gift hampers in Nairobi, Kenya. Shop birthday, romantic and self-care gifts.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --pink: #d48c9e;
+      --darkpink: #a95772;
+      --lightpink: #f9e9ed;
+      --cream: #fffaf6;
+      --brown: #514044;
+      --muted: #927e80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: 'DM Sans', sans-serif
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif
+    }
+
+    .topbar {
+      background: #a95772;
+      color: white;
+      text-align: center;
+      padding: 9px;
+      font-size: 11px;
+      letter-spacing: 1px
+    }
+
+    header {
+      height: 78px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 12px #00000008
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      color: var(--darkpink)
+    }
+
+    .logo small {
+      display: block;
+      font: 9px 'DM Sans';
+      letter-spacing: 3px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      font-size: 13px
+    }
+
+    nav a:hover {
+      color: var(--darkpink)
+    }
+
+    .cart-btn,
+    .primary {
+      background: var(--darkpink);
+      color: white;
+      border: 0;
+      border-radius: 30px;
+      padding: 12px 23px
+    }
+
+    .cart-btn {
+      font-size: 13px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+      background: var(--lightpink)
+    }
+
+    .hero-text {
+      padding: 90px 12%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--darkpink);
+      margin-bottom: 20px
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5vw, 67px);
+      line-height: 1.15;
+      font-weight: 500
+    }
+
+    .hero h1 em {
+      color: var(--darkpink)
+    }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #806d70;
+      margin: 20px 0 28px;
+      max-width: 430px
+    }
+
+    .hero-image {
+      background: url('https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=1200') center/cover;
+      min-height: 400px
+    }
+
+    .primary {
+      display: inline-block;
+      width: max-content;
+      font-size: 13px;
+      transition: .2s
+    }
+
+    .primary:hover {
+      background: #88435c;
+      transform: translateY(-2px)
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 24px 8%;
+      background: white;
+      text-align: center;
+      border-bottom: 1px solid #f2e5e5
+    }
+
+    .feature {
+      font-size: 12px;
+      color: #806d70
+    }
+
+    .feature strong {
+      display: block;
+      color: var(--brown);
+      margin-top: 6px
+    }
+
+    .section {
+      padding: 75px 8%
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px
+    }
+
+    .section-title .eyebrow {
+      margin-bottom: 12px
+    }
+
+    .section-title h2 {
+      font-size: 39px;
+      font-weight: 500
+    }
+
+    .section-title p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 35px
+    }
+
+    .filter {
+      background: white;
+      border: 1px solid #e8d5d9;
+      border-radius: 25px;
+      padding: 9px 18px;
+      font-size: 12px;
+      color: var(--brown)
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--darkpink);
+      color: white;
+      border-color: var(--darkpink)
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px
+    }
+
+    .product {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid #f0e6e5;
+      transition: .25s
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px #9b66701c
+    }
+
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block
+    }
+
+    .product-info {
+      padding: 17px
+    }
+
+    .product-tag {
+      font-size: 9px;
+      color: var(--darkpink);
+      letter-spacing: 1px;
+      font-weight: bold
+    }
+
+    .product h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      margin: 9px 0
+    }
+
+    .product p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+      min-height: 38px
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 14px 0
+    }
+
+    .add {
+      width: 100%;
+      border: 1px solid var(--pink);
+      background: white;
+      color: var(--darkpink);
+      padding: 11px;
+      border-radius: 25px;
+      font-size: 12px
+    }
+
+    .add:hover {
+      background: var(--darkpink);
+      color: white
+    }
+
+    .custom {
+      background: var(--lightpink);
+      text-align: center;
+      padding: 75px 10%
+    }
+
+    .custom h2 {
+      font-size: 39px;
+      font-weight: 500
+    }
+
+    .custom p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #806d70;
+      max-width: 550px;
+      margin: 15px auto 25px
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center
+    }
+
+    .about img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 12px
+    }
+
+    .about p {
+      font-size: 13px;
+      line-height: 2;
+      color: var(--muted);
+      margin-top: 20px
+    }
+
+    .contact {
+      background: #fff;
+      padding: 65px 8%;
+      text-align: center
+    }
+
+    .contact h2 {
+      font-size: 35px;
+      font-weight: 500
+    }
+
+    .contact p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 15px 0 25px
+    }
+
+    footer {
+      background: #49383e;
+      color: #fff1f3;
+      text-align: center;
+      padding: 38px 15px
+    }
+
+    footer .logo {
+      color: #f5bdca
+    }
+
+    footer p {
+      font-size: 11px;
+      color: #d8bfc5;
+      margin-top: 15px
+    }
+
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0007;
+      z-index: 50
+    }
+
+    .cart-overlay.open {
+      display: block
+    }
+
+    .cart {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: min(420px, 100%);
+      background: var(--cream);
+      padding: 25px;
+      overflow-y: auto
+    }
+
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eadbdd
+    }
+
+    .cart-head h2 {
+      font: 25px 'Playfair Display'
+    }
+
+    .close {
+      border: 0;
+      background: none;
+      font-size: 26px
+    }
+
+    .cart-item {
+      padding: 17px 0;
+      border-bottom: 1px solid #eee0e1;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px
+    }
+
+    .qty {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      margin-top: 10px
+    }
+
+    .qty button {
+      border: 1px solid #e2c5cd;
+      background: white;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 23px;
+      font-weight: bold
+    }
+
+    .checkout {
+      width: 100%;
+      margin-top: 20px
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 0;
+      font-size: 13px
+    }
+
+    .form-box {
+      max-width: 550px;
+      margin: 30px auto 0;
+      text-align: left
+    }
+
+    .form-box label {
+      font-size: 12px;
+      display: block;
+      margin: 13px 0 6px
+    }
+
+    .form-box input,
+    .form-box select,
+    .form-box textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #e5d2d6;
+      border-radius: 8px;
+      background: white;
+      font: 13px 'DM Sans';
+      color: var(--brown)
+    }
+
+    .form-box textarea {
+      min-height: 85px;
+      resize: vertical
+    }
+
+    @media(max-width:850px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hero-text {
+        padding: 55px 8%
+      }
+
+      header {
+        padding: 0 4%
+      }
+
+      nav {
+        gap: 13px
+      }
+    }
+
+    @media(max-width:600px) {
+      header {
+        height: 70px
+      }
+
+      nav {
+        display: none
+      }
+
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .hero-text {
+        padding: 60px 8%
+      }
+
+      .hero-image {
+        min-height: 270px
+      }
+
+      .features {
+        padding: 20px 3%;
+        gap: 5px
+      }
+
+      .feature {
+        font-size: 10px
+      }
+
+      .section {
+        padding: 55px 5%
+      }
+
+      .products {
+        gap: 12px
+      }
+
+      .product img {
+        height: 155px
+      }
+
+      .product-info {
+        padding: 12px
+      }
+
+      .product h3 {
+        font-size: 16px
+      }
+
+      .product p {
+        font-size: 10px
+      }
+
+      .section-title h2,
+      .custom h2 {
+        font-size: 31px
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 25px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">♡ BEAUTIFUL GIFTS, BEAUTIFUL PRICES · NAIROBI, KENYA ♡</div>
+
+  <header>
+    <a href="#" class="logo">Blush & Bow ♡<small>THE ART OF GIFTING</small></a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#custom">Custom hampers</a>
+      <a href="#about">Our story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">♡ Cart (<span id="count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">THOUGHTFUL GIFTS, BEAUTIFULLY WRAPPED</div>
+      <h1>Make their day a little more <em>beautiful.</em></h1>
+      <p>Affordable, thoughtfully curated gift hampers for birthdays, celebrations and all the little moments worth
+        celebrating.</p>
+      <a href="#shop" class="primary">Explore our hampers ♡</a>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <section class="features">
+    <div class="feature">🎀<strong>Beautiful packaging</strong></div>
+    <div class="feature">💗<strong>Affordable prices</strong></div>
+    <div class="feature">🛵<strong>Nairobi delivery</strong></div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="section-title">
+      <div class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</div>
+      <h2 class="serif">Our lovely hampers</h2>
+      <p>Find the perfect little surprise for someone special.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" onclick="filterProducts('All',this)">All gifts</button>
+      <button class="filter" onclick="filterProducts('Birthday',this)">Birthdays</button>
+      <button class="filter" onclick="filterProducts('Self-care',this)">Self-care</button>
+      <button class="filter" onclick="filterProducts('Romantic',this)">Romantic</button>
+      <button class="filter" onclick="filterProducts('Budget',this)">Under KSh 1,000</button>
+    </div>
+
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="custom" id="custom">
+    <div class="eyebrow">MADE JUST FOR THEM</div>
+    <h2 class="serif">Your gift, your way. ♡</h2>
+    <p>Have a budget in mind? Let us create a personalised hamper filled with thoughtful little things they'll love.</p>
+    <a href="#contact" class="primary">Create a custom hamper</a>
+  </section>
+
+  <section class="section about" id="about">
+    <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=900" alt="Beautiful flowers and gifts">
+    <div>
+      <div class="eyebrow">OUR LITTLE STORY</div>
+      <h2 class="serif" style="font-size:38px;font-weight:500">Gifting should feel special, not expensive.</h2>
+      <p>At Blush & Bow, we believe that the best gifts aren't necessarily the most expensive. They're the ones that
+        show someone you thought about them.</p>
+      <p>We create beautiful, affordable gift hampers for every occasion, with love from Nairobi, Kenya.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="eyebrow">LET'S MAKE SOMEONE SMILE</div>
+    <h2 class="serif">Let's create something lovely.</h2>
+    <p>Tell us about your special occasion and we'll help you find the perfect gift.</p>
+
+    <form class="form-box" id="customForm">
+      <label>Your name</label>
+      <input id="customer" required placeholder="Your name">
+      <label>What is the occasion?</label>
+      <select id="occasion">
+        <option>Birthday</option>
+        <option>Anniversary</option>
+        <option>Graduation</option>
+        <option>Just because</option>
+        <option>Self-care</option>
+        <option>Other</option>
+      </select>
+      <label>Your budget (KES)</label>
+      <select id="budget">
+        <option>KSh 500 - 1,000</option>
+        <option>KSh 1,000 - 2,000</option>
+        <option>KSh 2,000 - 3,500</option>
+        <option>KSh 3,500 - 5,000</option>
+        <option>KSh 5,000+</option>
+      </select>
+      <label>Any special requests?</label>
+      <textarea id="requests" placeholder="Tell us what you have in mind..."></textarea>
+      <button class="primary" type="submit" style="margin-top:20px;width:100%">Send my enquiry ♡</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="logo">Blush & Bow ♡</div>
+    <p>Thoughtful gifts, beautifully wrapped.</p>
+    <p>Nairobi, Kenya · Instagram · WhatsApp</p>
+    <p>© 2026 Blush & Bow Hampers. All rights reserved.</p>
+  </footer>
+
+  <div class="cart-overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+    <div class="cart">
+      <div class="cart-head">
+        <h2>Your little basket ♡</h2>
+        <button class="close" onclick="closeCart()">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total"><span>Total</span><span id="total">KSh 0</span></div>
+      <p style="font-size:11px;color:#927e80;margin-top:9px">Delivery fee calculated separately.</p>
+      <button class="primary checkout" onclick="checkout()">Order via WhatsApp ♡</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "254700000000"; // Replace with your real business number
+
+    const products = [
+      { id: 1, name: "The Birthday Babe", price: 1500, category: "Birthday", tag: "BESTSELLER", desc: "A sweet birthday surprise filled with lovely treats.", image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600" },
+      { id: 2, name: "Soft Girl Hamper", price: 850, category: "Self-care", tag: "SELF LOVE", desc: "A little pampering with self-care essentials.", image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600" },
+      { id: 3, name: "Love Notes", price: 1800, category: "Romantic", tag: "MADE WITH LOVE", desc: "A romantic surprise for someone special.", image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" },
+      { id: 4, name: "Just Because Box", price: 650, category: "Budget", tag: "POCKET FRIENDLY", desc: "A cute surprise to brighten someone's day.", image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600" },
+      { id: 5, name: "The Pink Dream", price: 2200, category: "Birthday", tag: "POPULAR", desc: "Pretty pink gifts for a memorable celebration.", image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600" },
+      { id: 6, name: "Little Sunshine", price: 950, category: "Budget", tag: "UNDER 1K", desc: "A thoughtful little gift for any occasion.", image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=600" },
+      { id: 7, name: "Pamper Me Box", price: 1300, category: "Self-care", tag: "SELF CARE", desc: "A relaxing collection of everyday treats.", image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600" },
+      { id: 8, name: "Forever Yours", price: 2500, category: "Romantic", tag: "ROMANTIC", desc: "A beautiful gesture for your favourite person.", image: "https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21d?w=600" }
+    ];
+
+    let cart = [];
+
+    const money = n => "KSh " + n.toLocaleString("en-KE");
+
+    function displayProducts(category = "All") {
+      const container = document.getElementById("products");
+      container.innerHTML = "";
+      products.filter(p => category === "All" || (category === "Budget" ? p.price < 1000 : p.category === category)).forEach(p => {
+        container.innerHTML += `
+  <article class="product">
+   <img src="${p.image}" alt="${p.name}" loading="lazy">
+   <div class="product-info">
+    <div class="product-tag">${p.tag}</div>
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="price">${money(p.price)}</div>
+    <button class="add" onclick="addToCart(${p.id})">Add to basket +</button>
+   </div>
+  </article>`;
+      });
+    }
+
+    function filterProducts(category, button) {
+      document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      displayProducts(category);
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const existing = cart.find(x => x.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...p, qty: 1 });
+      updateCart();
+    }
+
+    function changeQty(id, amount) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += amount;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById("count").textContent = cart.reduce((s, p) => s + p.qty, 0);
+      const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+      document.getElementById("total").textContent = money(total);
+      const container = document.getElementById("cartItems");
+      if (!cart.length) {
+        container.innerHTML = '<div class="empty">Your basket is waiting for something lovely! ♡</div>';
+        return;
+      }
+      container.innerHTML = cart.map(p => `
+  <div class="cart-item">
+   <div><strong>${p.name}</strong><div>${money(p.price)}</div>
+   <div class="qty">
+    <button onclick="changeQty(${p.id},-1)">−</button>
+    ${p.qty}
+    <button onclick="changeQty(${p.id},1)">+</button>
+   </div></div>
+   <strong>${money(p.price * p.qty)}</strong>
+  </div>`).join("");
+    }
+
+    function openCart() { document.getElementById("overlay").classList.add("open") }
+    function closeCart() { document.getElementById("overlay").classList.remove("open") }
+
+    function checkout() {
+      if (!cart.length) { alert("Your basket is empty!"); return; }
+      const lines = cart.map(p => `${p.name} x ${p.qty} = ${money(p.price * p.qty)}`).join("\n");
+      const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+      const message = `Hello Blush & Bow! ♡\nI'd like to place an order:\n\n${lines}\n\nTotal: ${money(total)}\n\nPlease let me know the delivery options and payment details.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    document.getElementById("customForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("customer").value;
+      const occasion = document.getElementById("occasion").value;
+      const budget = document.getElementById("budget").value;
+      const requests = document.getElementById("requests").value;
+      const message = `Hello Blush & Bow! ♡\nI'd like a custom hamper.\nName: ${name}\nOccasion: ${occasion}\nBudget: ${budget}\nRequests: ${requests}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+
+    displayProducts();
+    updateCart();
+  </script>
+</body>
+
+</html>
